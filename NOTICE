@@ -1,0 +1,17 @@
+TirreX, Copyright (c) 2026 Tanvir Ahamed Tonmoy (https://t.me/tanvirahamedtonmoy)
+and the authors named below.
+
+It is a modified version of Smooth (https://github.com/fursonek/smooth),
+Copyright (c) 2026 Smooth contributors. Modified in December 2026: new name, icon,
+palette and controls, a different source of updates, and the tools in crates/tools
+and crates/shell/src/suite, which are new.
+
+Parts of version 2.1.0 are after Solis (https://github.com/canraenn9/solis), GPL-3.0,
+modified in December 2026: the list of emoji (crates/core/src/emoji.txt), the menus of
+apps (crates/platform/src/jumps.rs), and the ideas behind layouts and the screen switches.
+
+The program is licensed under the GNU GPL, version 3 (see LICENSE). The crates
+motion, shapes and compose are under MIT or Apache-2.0 (see the files in each).
+
+Weather data by Open-Meteo (https://open-meteo.com), CC BY 4.0.
+Exchange rates by ExchangeRate-API (https://www.exchangerate-api.com).
