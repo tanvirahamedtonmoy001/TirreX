@@ -1,0 +1,27 @@
+[package]
+name = "tirrex-tools"
+description = "Files, archives, tasks and cleaning: the engines and the interface, free of OS code"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+blake3 = { version = "1.8.9", default-features = false, features = ["pure"] }
+bzip2 = "0.6.1"
+flate2 = { version = "1.2.0", default-features = false, features = ["zlib-rs"] }
+libdeflater = "1.27.1"
+liblzma = { version = "0.4.9", features = ["static", "parallel"] }
+memchr = "2.8.4"
+memmap2 = "0.9.12"
+sevenz-rust2 = "0.20.2"
+sha2 = "0.11.3"
+tar = { version = "0.4.47", default-features = false }
+tirrex-core.workspace = true
+tirrex-shapes.workspace = true
+zip = { version = "9.10.1", default-features = false, features = ["aes-crypto", "bzip2", "deflate64", "deflate-flate2-zlib-rs", "zstd", "lzma"] }
+zstd = { version = "0.14.6", default-features = false, features = ["zstdmt"] }
+
+[dev-dependencies]
+ttf-parser = "0.25.1"
