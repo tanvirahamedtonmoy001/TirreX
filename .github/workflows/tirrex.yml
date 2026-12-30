@@ -1,0 +1,60 @@
+name: TirreX
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  TIRREX_REPO: ${{ github.repository }}
+jobs:
+  tidy:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put every file in its place
+        run: |
+          mkdir -p crates .cargo
+          for d in core compose motion platform shapes shell tools; do
+            if [ -d "$d" ] && [ ! -d "crates/$d" ]; then git mv "$d" crates/; fi
+          done
+          printf '%s\n' '/target/' '*.pdb' '/TirreX.exe' '/TirreX-Setup.exe' '*.zip' '*.mp4' > .gitignore
+          printf '%s\n' '* text=auto eol=lf' '*.ico binary' '*.bat text eol=crlf' > .gitattributes
+          for t in msvc gnu; do
+            printf '%s\n' "[target.x86_64-pc-windows-$t]" 'rustflags = ["-C", "target-feature=+crt-static"]'
+          done > .cargo/config.toml
+          git add -A
+          git add --renormalize .
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git diff --cached --quiet || (git commit -m "Put files in place" && git push)
+  build:
+    needs: tidy
+    if: ${{ !cancelled() && needs.tidy.result != 'failure' }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - run: rustup update stable --no-self-update && rustup default stable
+      - run: cargo build --release --locked -p tirrex-shell
+      - run: cd target/release && ./TirreX.exe --version && sha256sum -t TirreX.exe > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TirreX-x64
+          path: target/release/TirreX.exe
+          if-no-files-found: error
+      - name: Add the exe to the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          grep -q "^version = \"${TAG#v}\"" Cargo.toml || { echo "The tag and Cargo.toml have different versions"; exit 1; }
+          gh release view "$TAG" || gh release create "$TAG" --verify-tag --title "TirreX ${TAG#v}" --generate-notes
+          gh release upload "$TAG" target/release/TirreX.exe target/release/SHA256SUMS.txt --clobber
