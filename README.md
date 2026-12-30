@@ -18,6 +18,8 @@
 TirreX replaces the Windows 11 taskbar with a floating glass bar, and brings its own file explorer, archiver, task manager and disk cleaner.
 It is one file, needs no administrator, and gives Windows everything back when you remove it.
 
+<img src="docs/images/bar.png" alt="The bar: processor, weather, network, sound, battery, clock, the pill, apps and the cleaner" width="100%">
+
 ## See it
 
 <div align="center"><img src="docs/images/demo.gif" alt="Opening a folder, choosing files, searching, typing cmd in the address bar, an archive, the map of a disk, dark and light" width="860"></div>
@@ -36,12 +38,30 @@ It is one file, needs no administrator, and gives Windows everything back when y
 **Open one for a closer look:**
 
 <details open>
+<summary><b>✨ The bar</b></summary>
+<br>
+
+<img src="docs/images/bar-panels.png" alt="What opens from the bar: the day, quick settings, more, and what the pill says" width="100%">
+
+| Try this | How |
+|---|---|
+| Emoji, signs and faces | <kbd>Win</kbd> + <kbd>V</kbd>, then *Emoji* |
+| Copy the text in a picture | take a screenshot, then *Copy the text in it* |
+| Bring all windows back to their places | Quick settings › More › *Layouts* |
+| Change the volume of one app | turn the wheel over its icon |
+| Open a file with an app | drop it on the icon of the app |
+| Convert units and money | search for `10 km in miles` or `100 usd in bdt` |
+| Alarm and stopwatch | search for `alarm 7:30` or `stopwatch` |
+
+</details>
+
+<details>
 <summary><b>📁 Files</b></summary>
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/images/files-light.png">
-  <img src="docs/images/files-dark.png" alt="The overview in Files with folders, disks and recent files" width="100%">
+  <img src="docs/images/files-dark.png" alt="The overview in Files with folders and disks" width="100%">
 </picture>
 
 This picture is dark or light, like your GitHub. So is TirreX, like your Windows.
@@ -74,22 +94,6 @@ This picture is dark or light, like your GitHub. So is TirreX, like your Windows
 <summary><b>🧹 Cleaner</b></summary>
 <br>
 <img src="docs/images/cleaner.png" alt="A map of what takes up space on a disk" width="100%">
-</details>
-
-<details>
-<summary><b>✨ The bar</b></summary>
-<br>
-
-| Try this | How |
-|---|---|
-| Emoji, signs and faces | <kbd>Win</kbd> + <kbd>V</kbd>, then *Emoji* |
-| Copy the text in a picture | take a screenshot, then *Copy the text in it* |
-| Bring all windows back to their places | Quick settings › More › *Layouts* |
-| Change the volume of one app | turn the wheel over its icon |
-| Open a file with an app | drop it on the icon of the app |
-| Convert units and money | search for `10 km in miles` or `100 usd in bdt` |
-| Alarm and stopwatch | search for `alarm 7:30` or `stopwatch` |
-
 </details>
 
 <sub>The windows are drawn by the program itself, with files and numbers made up for the pictures.</sub>

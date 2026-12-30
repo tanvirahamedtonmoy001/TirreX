@@ -2,6 +2,15 @@
 
 The section of a version becomes the text of its release, and what the program shows before it updates.
 
+## 2.1.7
+
+- **No icon on the desktop unless you ask for it.** The setup had *Icon on the desktop* ticked for everybody. Now it is not, and installing this version removes the *TirreX Files* shortcut that is there. It stays in Start.
+
+## 2.1.6
+
+- **The Recycle Bin on the desktop opens in Files**, no longer in Explorer. Where a program opens it in Explorer all the same, Files takes over from there while the bar is running. Holding Shift still means Explorer.
+- *Recent files* is gone from the overview in Files and from Start, with its setting.
+
 ## 2.1.5
 
 - **Drop files on an app on the bar** and they open with it. Held there for a moment, its window comes to the front, to drop them inside. Before, everything dropped on the bar went to the clipboard list. That is still so beside the apps.

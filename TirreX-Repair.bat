@@ -294,7 +294,7 @@ Step 'Files' {
 
 # 9. Look whether it is true.
 $left = @()
-foreach ($c in 'Directory', 'Drive', 'Folder', 'CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}') {
+foreach ($c in 'Directory', 'Drive', 'Folder', 'CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}', 'CLSID\{645FF040-5081-101B-9F08-00AA002F954E}') {
     if ((Text "$classes\$c\shell" '') -like 'TirreX*') { $left += $c }
 }
 if ((Text "$classes\CLSID\{52205fd8-5dfb-447d-801a-d0b52f2e83e1}\shell\opennewwindow\command" '') -match $ours) { $left += 'New windows of Explorer' }

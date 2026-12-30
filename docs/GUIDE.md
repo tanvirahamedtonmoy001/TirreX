@@ -19,7 +19,7 @@
 ## Install it
 
 Open `TirreX-Setup.exe` (or `TirreX.exe`, they are the same file). A window asks what TirreX should do on this computer: start with
-Windows, a shortcut on the desktop, and whether it opens folders, archives and Task Manager. *Install* puts it among the programs of
+Windows, a shortcut on the desktop (only if you tick it), and whether it opens folders, archives and Task Manager. *Install* puts it among the programs of
 your user, in `%LOCALAPPDATA%\Programs\TirreX`, with entries in Start and in *Installed apps*. It needs no administrator. The
 file it came as can be deleted then. A newer one updates the installed copy the same way, and keeps your choices.
 
@@ -58,13 +58,13 @@ opened while Shift is held. The windows in which programs ask for a file to open
 - **Four ways to look**: a list with columns, and icons in three sizes (Ctrl+1 to Ctrl+4, or Ctrl and the wheel). Files remembers it, the order, and the size of the window.
 - **A side panel** (Alt+P) with a preview, the first lines of a text, the size of a picture, and how much a folder holds.
 - **Checksum** in the side panel gives the SHA-256 of a file, and says whether it is the one you have copied from a web page.
-- **The Recycle Bin** opens like a folder: put back, delete for good, empty, or drop things on it.
+- **The Recycle Bin** opens like a folder, from the desktop too: put back, delete for good, empty, or drop things on it.
 - **Search** (Ctrl+F) in the open folder and all below it, or from *This PC* on all disks. Names are read once, by several threads, and every letter after that
   is answered from memory. The best hits come first. `report 2026` finds both words in any order, `"my report"` exactly that, `*.pdf` and `img_??.jpg`
   names with gaps. The button in the box narrows it down, or type it: `kind:image` (video, audio, document, archive, app, code, folder), `size:>100mb`,
   `date:today` (yesterday, week, month, year, 2025), `ext:pdf`, and `text:invoice` for what is written in text files and in Word, Excel, PowerPoint and
   OpenDocument files, not in PDF. Hidden folders are left out unless hidden files are shown (Ctrl+H).
-- **Favourites** at the side: pin any folder with the right mouse button. The overview shows disks and files used recently.
+- **Favourites** at the side: pin any folder with the right mouse button. The overview shows favourites, folders and disks.
 - **New** makes folders and empty files. **Rename** (F2) takes many at once and numbers them.
 - **Right mouse button**: open with, run as administrator, copy the path, compress, extract, shortcut, properties, and *More from Windows*, which is
   the full menu with the entries of other programs.
@@ -185,4 +185,4 @@ program with its settings. Entries of other programs stay.
 ## Publish a version
 
 Set the version in `Cargo.toml`, run `cargo check`, add its section to `CHANGELOG.md`, commit, and push a tag such as
-`v2.1.5`. GitHub then builds it and adds `TirreX.exe` to the release. Released copies look for updates in this repository only.
+`v2.1.7`. GitHub then builds it and adds `TirreX.exe` to the release. Released copies look for updates in this repository only.

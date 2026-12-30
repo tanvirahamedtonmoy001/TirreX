@@ -723,7 +723,7 @@ dependencies = [
 
 [[package]]
 name = "tirrex-compose"
-version = "2.1.5"
+version = "2.1.7"
 dependencies = [
  "tirrex-motion",
  "tirrex-shapes",
@@ -734,7 +734,7 @@ dependencies = [
 
 [[package]]
 name = "tirrex-core"
-version = "2.1.5"
+version = "2.1.7"
 dependencies = [
  "serde",
  "serde_json",
@@ -744,11 +744,11 @@ dependencies = [
 
 [[package]]
 name = "tirrex-motion"
-version = "2.1.5"
+version = "2.1.7"
 
 [[package]]
 name = "tirrex-platform"
-version = "2.1.5"
+version = "2.1.7"
 dependencies = [
  "tirrex-core",
  "windows",
@@ -758,14 +758,14 @@ dependencies = [
 
 [[package]]
 name = "tirrex-shapes"
-version = "2.1.5"
+version = "2.1.7"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "tirrex-shell"
-version = "2.1.5"
+version = "2.1.7"
 dependencies = [
  "serde_json",
  "tirrex-compose",
@@ -781,7 +781,7 @@ dependencies = [
 
 [[package]]
 name = "tirrex-tools"
-version = "2.1.5"
+version = "2.1.7"
 dependencies = [
  "blake3",
  "bzip2",
