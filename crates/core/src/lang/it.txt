@@ -322,7 +322,6 @@ Search = Ricerca
 Search the web with = Cerca sul web con
 Find files = Trova file
 Uses the index Windows already keeps = Usa l'indice già gestito da Windows
-Show recent files = Mostra file recenti
 Show all apps = Mostra tutte le app
 Without them only the pinned ones; search still finds everything = Senza di esse solo quelle fissate; la ricerca trova sempre tutto
 Good to know = Buono a sapersi

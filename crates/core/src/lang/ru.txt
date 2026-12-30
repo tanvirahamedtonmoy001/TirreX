@@ -322,7 +322,6 @@ Search = Поиск
 Search the web with = Поисковая система
 Find files = Искать файлы
 Uses the index Windows already keeps = Использует существующий индекс Windows
-Show recent files = Показывать недавние файлы
 Show all apps = Показывать все приложения
 Without them only the pinned ones; search still finds everything = Иначе видны только закреплённые, поиск по всем приложениям сохраняется
 Good to know = Полезно знать

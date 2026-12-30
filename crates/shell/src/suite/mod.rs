@@ -88,7 +88,7 @@ pub enum Job {
 }
 pub fn wanted(option: &str) -> Option<Job> {
     Some(match option {
-        "--files" | "--pc" => Job::Window(Page::Files),
+        "--files" | "--pc" | "--bin" => Job::Window(Page::Files),
         "--archives" => Job::Window(Page::Archives),
         "--tasks" => Job::Window(Page::Tasks),
         "--cleaner" | "--map" => Job::Window(Page::Cleaner),
@@ -106,7 +106,7 @@ pub fn start(job: Job, option: &str, args: &[String]) -> Result<()> {
     match &job {
         // One window for each tool: a second one would cost as much as the first.
         Job::Window(page) => {
-            let first = paths.into_iter().next();
+            let first = if option == "--bin" { Some(tirrex_tools::ui::bin_path()) } else { paths.into_iter().next() };
             if hand_over(of(*page).class, option, first.as_deref()) {
                 return Ok(());
             }

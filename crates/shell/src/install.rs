@@ -168,13 +168,14 @@ fn desktop() -> Option<PathBuf> {
 pub fn version() -> Option<String> {
     util::reg_text(HKEY_CURRENT_USER, REMOVE, "DisplayVersion").filter(|_| home().join("TirreX.exe").exists())
 }
-/// What an update begins with: how it is now.
+/// What an update begins with: how it is now. Only the icon on the desktop has to be asked for each time: up to 2.1.6 everybody got
+/// one, so that it is there does not say that somebody wants it.
 pub fn wishes() -> Wishes {
     if version().is_none() {
         return Wishes::default();
     }
     let t = Config::load(&crate::app::file("config.toml")).tools;
-    Wishes { autostart: autostart(), desktop: desktop().is_some_and(|d| d.exists()), files: t.files, archives: t.archives, tasks: t.tasks }
+    Wishes { autostart: autostart(), desktop: false, files: t.files, archives: t.archives, tasks: t.tasks }
 }
 /// Install it the way somebody wants to have it. The thread needs COM.
 pub fn set_up(w: &Wishes) -> Done {

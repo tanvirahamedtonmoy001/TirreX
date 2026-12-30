@@ -1114,6 +1114,7 @@ impl App {
             Msg::Folder(h, shows) => {
                 match shows {
                     os::explorer::Shows::Start => self.tool("--pc", None),
+                    os::explorer::Shows::Bin => self.tool("--bin", None),
                     os::explorer::Shows::At(p) => self.tool("--files", Some(p.to_string_lossy().into_owned())),
                 }
                 os::explorer::finish(h);
@@ -1260,10 +1261,6 @@ impl App {
             Msg::Name(exe, name) => {
                 st.names.insert(exe, name);
                 self.dirty |= topic::APPS | topic::STATS;
-            }
-            Msg::Recent(v) => {
-                st.recent = v;
-                self.dirty |= topic::SEARCH;
             }
             Msg::Files(q, v) => {
                 if st.draft(Field::Search).trim() == q {
@@ -2002,9 +1999,6 @@ impl App {
                 (self.st.results, self.st.selected) = (vec![], 0);
                 self.set_field(Some(Field::Search));
                 self.refresh_apps();
-                if self.st.cfg.search.recent {
-                    jobs::recent(&self.link);
-                }
             }
             What::Clips => self.open_clips(),
             What::Home => {

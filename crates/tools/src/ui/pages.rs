@@ -454,15 +454,8 @@ fn overview(a: &App, p: &mut Paint, r: Rect) {
     let quick: Vec<(&Path, char, String)> = a.pins.iter().map(|x| (x.as_path(), g::PIN, name(x))).chain(a.places.iter().map(|x| (x.path.as_path(), x.glyph, x.name.clone()))).take(12).collect();
     let across = ((r.w / 146.0) as usize).clamp(2, 6);
     let cols = ((r.w / 270.0) as usize).clamp(1, 4);
-    let recent = &a.recent[..a.recent.len().min(12)];
-    let two = if r.w > 640.0 { 2 } else { 1 };
     const HEAD: f32 = 42.0;
-    let tall = HEAD
-        + quick.len().div_ceil(across) as f32 * 74.0
-        + HEAD
-        + a.drives.len().div_ceil(cols) as f32 * 112.0
-        + if recent.is_empty() { 0.0 } else { HEAD + recent.len().div_ceil(two) as f32 * 42.0 + 14.0 }
-        + 6.0;
+    let tall = HEAD + quick.len().div_ceil(across) as f32 * 74.0 + HEAD + a.drives.len().div_ceil(cols) as f32 * 112.0 + 6.0;
     let y = p.begin(Area::Files, r, s, tall);
     let mut q = rect(r.x + 2.0, y, r.w - 12.0, tall);
     p.text("Quick access", q.cut_top(HEAD).inset(4.0, 0.0), 15.0, true, c.text);
@@ -499,28 +492,6 @@ fn overview(a: &App, p: &mut Paint, r: Rect) {
             p.bar(i.cut_top(8.0), used, col);
             i.cut_top(7.0);
             p.text(&format!("{} free of {}", files::size(d.free), files::size(d.total)), i.cut_top(18.0), 12.0, false, c.dim);
-        }
-    }
-    if !recent.is_empty() {
-        p.text("Recent files", q.cut_top(HEAD).inset(4.0, 0.0), 15.0, true, c.text);
-        let n = recent.len().div_ceil(two) as f32;
-        let mut q = q.cut_top(n * 42.0 + 12.0);
-        p.card(q);
-        q = q.inset(6.0, 6.0);
-        for row in recent.chunks(two) {
-            for (x, b) in row.iter().zip(q.cut_top(42.0).columns(two, 6.0)) {
-                let mut b = rect(b.x, b.y + 1.0, b.w, 40.0);
-                p.glow(b, 10.0);
-                p.hit(b, Act::OpenFile(x.clone()));
-                b.cut_left(10.0);
-                // They are shortcuts, but show the icon of what they lead to.
-                let n = name(x);
-                let n = n.strip_suffix(".lnk").unwrap_or(&n);
-                p.file_icon(Path::new(n), false, false, b.cut_left(26.0).center(26.0, 26.0));
-                b.cut_left(12.0);
-                b.cut_right(8.0);
-                p.text(n, b, 13.0, false, c.text);
-            }
         }
     }
     p.end(s);

@@ -325,7 +325,6 @@ Search = 搜索
 Search the web with = 默认搜索引擎
 Find files = 搜索文件
 Uses the index Windows already keeps = 使用 Windows 现有的索引
-Show recent files = 显示最近使用的文件
 Show all apps = 显示所有应用
 Without them only the pinned ones; search still finds everything = 关闭后仅显示已固定的应用，仍可搜索所有应用
 Good to know = 使用提示

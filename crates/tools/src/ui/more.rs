@@ -43,6 +43,7 @@ pub struct Peek {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Wishes {
     pub autostart: bool,
+    /// Only for those who ask for it.
     pub desktop: bool,
     pub files: bool,
     pub archives: bool,
@@ -50,7 +51,7 @@ pub struct Wishes {
 }
 impl Default for Wishes {
     fn default() -> Self {
-        Wishes { autostart: true, desktop: true, files: true, archives: true, tasks: true }
+        Wishes { autostart: true, desktop: false, files: true, archives: true, tasks: true }
     }
 }
 #[derive(Clone, Debug, PartialEq)]

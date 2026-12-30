@@ -187,9 +187,6 @@ impl Host for Desk {
     fn bins(&self) -> Vec<PathBuf> {
         vec![self.home.join("bin")]
     }
-    fn recent(&self) -> Vec<PathBuf> {
-        ["Budget 2026.xlsx.lnk", "Thesis.pdf.lnk", "Notes.txt.lnk", "Birthday.mp4.lnk"].iter().map(|n| self.home.join("Recent").join(n)).collect()
-    }
     fn recall(&self) -> String {
         self.kept.lock().unwrap().clone()
     }

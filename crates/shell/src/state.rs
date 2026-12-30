@@ -461,7 +461,6 @@ pub struct State {
     pub update: Update,
     pub wallpaper: Option<Rc<Bitmap>>,
     pub wallpapers: Vec<String>,
-    pub recent: Vec<(String, String)>,
     pub timer: Option<Timer>,
     pub layouts: Vec<tirrex_core::scenes::Scene>,
     /// The emoji used last.
@@ -560,7 +559,6 @@ impl State {
             update: Update::default(),
             wallpaper: None,
             wallpapers: vec![],
-            recent: vec![],
             timer: None,
             layouts: vec![],
             emoji: vec![],

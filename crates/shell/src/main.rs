@@ -38,7 +38,7 @@ const HELP: &str = "TirreX [option]
   --install     install without a window
   --uninstall [--quiet]
                 remove it with everything it has saved, and give Windows its settings back
-  --files [folder], --archives [file], --map [folder], --tasks, --cleaner
+  --files [folder], --bin, --archives [file], --map [folder], --tasks, --cleaner
                 open one of the tools
   --extract [files], --pack [files]
                 a small dialog for these

@@ -21,9 +21,11 @@ pub const KINDS: [&str; 13] = [".zip", ".7z", ".rar", ".tar", ".gz", ".tgz", ".x
 const LISTS: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts";
 /// What Windows has told the user about once.
 const TOASTS: &str = r"Software\Microsoft\Windows\CurrentVersion\ApplicationAssociationToasts";
-const FOLDERS: [&str; 3] = ["Directory", "Drive", PC];
+const FOLDERS: [&str; 4] = ["Directory", "Drive", PC, BIN];
 /// The icon "This PC" on the desktop and wherever else it is.
 const PC: &str = r"CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}";
+/// The recycle bin on the desktop.
+const BIN: &str = r"CLSID\{645FF040-5081-101B-9F08-00AA002F954E}";
 
 /// Counts what really changes: Windows looks at every icon again when it is told, so that should not happen for nothing.
 struct Pen(u32);
@@ -140,7 +142,11 @@ fn folders(on: bool, exe: &str, pen: &mut Pen) -> Result<()> {
             pen.set(&verb, "", "Open in TirreX Files")?;
             pen.set(&verb, "Icon", &format!("{exe},-2"))?;
             // With the dot, as `C:\"` would take the quotation mark along.
-            let command = if kind == PC { format!("\"{exe}\" --pc") } else { format!("\"{exe}\" --files \"%1\\.\"") };
+            let command = match kind {
+                PC => format!("\"{exe}\" --pc"),
+                BIN => format!("\"{exe}\" --bin"),
+                _ => format!("\"{exe}\" --files \"%1\\.\""),
+            };
             pen.set(&format!(r"{verb}\command"), "", &command)?;
             // Last: from now on there is something to be called.
             pen.take(&shell, VERB)?;
@@ -215,8 +221,6 @@ fn menus(on: bool, exe: &str, pen: &mut Pen) -> Result<()> {
     const EXTRACT: &str = "TirreX.Extract";
     const PACK: &str = "TirreX.Compress";
     const MENU: &str = "TirreX.Menu";
-    /// The recycle bin on the desktop.
-    const BIN: &str = r"CLSID\{645FF040-5081-101B-9F08-00AA002F954E}";
     let one = |pen: &mut Pen, at: &str, label: &str, command: &str| -> Result<()> {
         let key = format!(r"{CLASSES}\{at}");
         pen.set(&key, "", label)?;
@@ -300,7 +304,7 @@ pub fn forget(exe: &Path) {
         util::reg_prune(user, &format!(r"{CLASSES}\{k}"), CLASSES);
         util::reg_prune(user, &format!(r"{CLASSES}\SystemFileAssociations\{k}\shell"), CLASSES);
     }
-    let held = ["Directory", r"Directory\Background", "Drive", "DesktopBackground", "*", PC, r"CLSID\{645FF040-5081-101B-9F08-00AA002F954E}", r"CLSID\{52205fd8-5dfb-447d-801a-d0b52f2e83e1}"];
+    let held = ["Directory", r"Directory\Background", "Drive", "DesktopBackground", "*", PC, BIN, r"CLSID\{52205fd8-5dfb-447d-801a-d0b52f2e83e1}"];
     for k in held {
         util::reg_prune(user, &format!(r"{CLASSES}\{k}\shell"), CLASSES);
         util::reg_prune(user, &format!(r"{CLASSES}\{k}"), CLASSES);

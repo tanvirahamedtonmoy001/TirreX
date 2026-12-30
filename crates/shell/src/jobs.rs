@@ -51,7 +51,6 @@ pub enum Msg {
     /// What is pinned to the Windows taskbar.
     Pins(Vec<tirrex_core::tasks::Shortcut>),
     Name(String, String),
-    Recent(Vec<(String, String)>),
     Files(String, Vec<os::files::Hit>),
     Weather(Option<Weather>),
     Towns(Vec<Town>),
@@ -296,10 +295,6 @@ pub fn describe(link: &Link, exe: String) {
         let name = os::wins::describe(&exe);
         link.send(Msg::Name(exe, name));
     });
-}
-pub fn recent(link: &Link) {
-    let link = link.clone();
-    thread("recent", move || link.send(Msg::Recent(os::apps::recent(6))));
 }
 pub fn wallpapers(link: &Link) {
     let link = link.clone();

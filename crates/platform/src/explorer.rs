@@ -25,6 +25,8 @@ const VEIL: PCWSTR = w!("TirreX.Veil");
 pub enum Shows {
     /// This PC, or the page it starts with.
     Start,
+    /// The recycle bin.
+    Bin,
     /// A folder, or something that is selected in one.
     At(PathBuf),
 }
@@ -117,6 +119,9 @@ fn read(place: &str, is_there: impl Fn(&Path) -> bool) -> Option<Shows> {
     if START.iter().any(|s| s.eq_ignore_ascii_case(place)) {
         return Some(Shows::Start);
     }
+    if place.eq_ignore_ascii_case("::{645FF040-5081-101B-9F08-00AA002F954E}") {
+        return Some(Shows::Bin);
+    }
     let p = Path::new(place);
     (!place.is_empty() && !place.starts_with("::") && is_there(p)).then(|| Shows::At(p.into()))
 }
@@ -130,7 +135,7 @@ pub fn shows(h: isize) -> Option<Shows> {
         if let Some(Some(view)) = found {
             let place = unsafe { view.Folder().and_then(|f| f.cast::<Folder2>()).and_then(|f| f.Self_()).and_then(|i| i.Path()) }.map(|p| p.to_string()).unwrap_or_default();
             let at = read(&place, Path::exists)?;
-            if at == Shows::Start {
+            if !matches!(at, Shows::At(_)) {
                 return Some(at);
             }
             // "Show in folder" selects the file a moment after the folder is there.
@@ -189,9 +194,8 @@ mod tests {
         assert_eq!(read(r"C:\Users\Tanvir\Downloads", there), at(r"C:\Users\Tanvir\Downloads"));
         assert_eq!(read("::{20d04fe0-3aea-1069-a2d8-08002b30309d}", there), Some(Shows::Start));
         assert_eq!(read("::{F874310E-B6B7-47DC-BC84-B9E6B38F5903}", there), Some(Shows::Start));
-        for other in
-            ["", "::{26EE0668-A00A-44D7-9371-BEB064C98683}", r"::{20D04FE0-3AEA-1069-A2D8-08002B30309D}\\\?\usb#phone", "::{645FF040-5081-101B-9F08-00AA002F954E}", "search-ms:query=x", r"Z:\gone"]
-        {
+        assert_eq!(read("::{645FF040-5081-101B-9F08-00AA002F954E}", there), Some(Shows::Bin));
+        for other in ["", "::{26EE0668-A00A-44D7-9371-BEB064C98683}", r"::{20D04FE0-3AEA-1069-A2D8-08002B30309D}\\\?\usb#phone", "search-ms:query=x", r"Z:\gone"] {
             assert_eq!(read(other, there), None, "{other}");
         }
     }

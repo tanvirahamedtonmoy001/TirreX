@@ -371,20 +371,6 @@ impl Host for Desk {
             }
         }
     }
-    fn recent(&self) -> Vec<PathBuf> {
-        let mut v: Vec<(std::time::SystemTime, PathBuf)> = vec![];
-        for e in known(&FOLDERID_Recent).and_then(|d| std::fs::read_dir(d).ok()).into_iter().flatten().flatten() {
-            // `Report.docx.lnk` is a file, `Documents.lnk` a folder.
-            let n = e.file_name().to_string_lossy().to_lowercase();
-            if n.strip_suffix(".lnk").is_some_and(|n| n.contains('.')) {
-                if let Ok(t) = e.metadata().and_then(|m| m.modified()) {
-                    v.push((t, e.path()));
-                }
-            }
-        }
-        v.sort_by_key(|x| std::cmp::Reverse(x.0));
-        v.into_iter().take(12).map(|x| x.1).collect()
-    }
     fn recall(&self) -> String {
         std::fs::read_to_string(crate::app::file("files-view.txt")).unwrap_or_default()
     }

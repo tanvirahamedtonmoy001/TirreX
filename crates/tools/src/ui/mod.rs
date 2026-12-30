@@ -113,10 +113,6 @@ pub trait Host: Send + Sync + 'static {
     }
     /// Something was taken out of it, not by Windows.
     fn bin_changed(&self) {}
-    /// Files that were used lately, the last one first. They may be shortcuts.
-    fn recent(&self) -> Vec<PathBuf> {
-        vec![]
-    }
     /// What `keep` was given last. Both on the thread of the window.
     fn recall(&self) -> String {
         String::new()
@@ -459,7 +455,6 @@ enum Msg {
     Say(Result<String, String>),
     Peek(Peek),
     Weight(u64, PathBuf, (u64, u64)),
-    Recent(Vec<PathBuf>),
     SetUp(Result<Vec<String>, String>),
     Held(Vec<String>),
     Rules(Vec<Rule>, Vec<Sum>, (u64, u64)),
@@ -536,7 +531,6 @@ pub struct App {
     pub tells: bool,
     peek: Peek,
     pins: Vec<PathBuf>,
-    recent: Vec<PathBuf>,
     /// Folders of tabs that were closed.
     closed: Vec<PathBuf>,
     /// Show the menu of Windows for these, or if there are none for the folder. The window does it, after an event.
@@ -636,7 +630,6 @@ impl App {
             tells: false,
             peek: Peek::default(),
             pins: vec![],
-            recent: vec![],
             closed: vec![],
             native: None,
             setup: None,
@@ -1229,7 +1222,6 @@ impl App {
                     self.peek.weight = Some(w);
                 }
             }
-            Msg::Recent(v) => self.recent = v,
             Msg::SetUp(r) => {
                 if let Some(s) = &mut self.setup {
                     match r {
@@ -1344,9 +1336,6 @@ impl App {
         let (id, dir) = (t.id, t.trail.here.clone());
         if dir.as_os_str().is_empty() {
             (t.all, t.entries, t.error, t.loading) = (vec![], vec![], None, false);
-            if self.page == Page::Files && !self.compact {
-                self.spawn(|h| Some(Msg::Recent(h.recent())));
-            }
             return self.look_after();
         }
         t.loading = true;

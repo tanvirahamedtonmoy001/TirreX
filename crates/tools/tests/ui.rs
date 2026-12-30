@@ -398,6 +398,22 @@ fn the_address_starts_programs() {
     enter(&mut a, "Projects");
     assert_eq!(a.tab().trail.here, home.join("Documents/Projects"));
 }
+/// The icon on the desktop opens the bin here, in a new window and in one that is open.
+#[test]
+fn a_window_can_begin_in_the_bin() {
+    let (_, _, mut a) = start("binfirst", Page::Files, Some("Documents"));
+    a.visit(Page::Files, Some(bin_path()));
+    settle(&mut a, W, H);
+    assert!(is_bin(&a.tab().trail.here) && a.tabs.len() == 2 && shows(&mut a, "Recycle Bin"));
+    // Once more is the same place, not a third.
+    a.visit(Page::Files, Some(bin_path()));
+    settle(&mut a, W, H);
+    assert_eq!(a.tabs.len(), 2);
+    let home = std::env::temp_dir();
+    let mut b = App::new(Desk::new(home), Palette::new(true, rgb(0x2dd4bf), 0.7), Page::Files, Some(bin_path()));
+    settle(&mut b, W, H);
+    assert!(is_bin(&b.tab().trail.here) && b.tabs.len() == 1);
+}
 #[test]
 fn nothing_runs_at_rest_or_out_of_sight() {
     let (_, _, mut a) = start("rest", Page::Files, Some("Documents"));
@@ -615,9 +631,14 @@ fn installing_and_removing() {
     let mut s = App::setup_window(desk.clone(), a.pal, false, None, Wishes::default());
     settle(&mut s, w, h);
     assert!(s.wants().unwrap().1 > 380.0);
-    press(&mut s, "Icon on the desktop");
+    // Nobody gets an icon on the desktop without asking for it.
     press(&mut s, "Install");
     assert!(log(&desk).contains("install Wishes { autostart: true, desktop: false, files: true"));
+    let mut t = App::setup_window(desk.clone(), a.pal, false, None, Wishes::default());
+    settle(&mut t, w, h);
+    press(&mut t, "Icon on the desktop");
+    press(&mut t, "Install");
+    assert!(log(&desk).contains("install Wishes { autostart: true, desktop: true, files: true"));
     // Windows asks for one kind after the other.
     press(&mut s, "Choose TirreX");
     press(&mut s, "Choose TirreX");

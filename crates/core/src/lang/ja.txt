@@ -325,7 +325,6 @@ Search = 検索
 Search the web with = ウェブ検索に使うサービス
 Find files = ファイルを検索する
 Uses the index Windows already keeps = Windowsの検索インデックスを使います
-Show recent files = 最近使ったファイルを表示
 Show all apps = すべてのアプリを表示
 Without them only the pinned ones; search still finds everything = オフの場合はピン留めだけを表示します。検索ではすべて見つかります
 Good to know = 使い方のヒント
