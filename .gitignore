@@ -1,0 +1,6 @@
+/target/
+*.pdb
+/TirreX.exe
+/TirreX-Setup.exe
+*.zip
+*.mp4
